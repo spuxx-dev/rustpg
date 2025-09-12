@@ -53,11 +53,27 @@ impl Output {
         self
     }
 
-    /// Prints the text.
-    pub fn build(self) {
+    /// Prints all lines and returns them.
+    pub fn build(self) -> Vec<String> {
         sleep(self.delay);
-        for line in self.lines {
+        for line in &self.lines {
             println!("{}", line);
         }
+        return self.lines;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use tokio::test;
+
+    use crate::interface::Output;
+
+    #[test]
+    async fn it_should_return_all_lines() {
+        let lines = ["Line 1", "Line 2"];
+        let expected = ["Line 1", "Line 2"];
+        let actual = Output::new(&lines).build();
+        assert_eq!(actual, expected);
     }
 }
